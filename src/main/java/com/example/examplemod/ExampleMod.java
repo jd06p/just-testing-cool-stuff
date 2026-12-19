@@ -27,6 +27,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.slf4j.Logger;
+import com.example.examplemod.entity.ModEntities;
+import com.example.examplemod.entity.custom.FirstEntity;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 
 // The value here should match an entry in the META-INF/mods.toml file
 @Mod(ExampleMod.MODID)
@@ -82,7 +85,18 @@ public class ExampleMod
 
         // Register our mod's ForgeConfigSpec so that Forge can create and load the config file for us
         context.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
+
+        ModEntities.ENTITY_TYPES.register(modEventBus);
+        modEventBus.addListener(this::registerEntityAttributes);
     }
+
+    private void registerEntityAttributes(EntityAttributeCreationEvent event) {
+        event.put(
+                ModEntities.FIRST_ENTITY.get(),
+                FirstEntity.createAttributes().build()
+        );
+    }
+
 
     private void commonSetup(final FMLCommonSetupEvent event)
     {
